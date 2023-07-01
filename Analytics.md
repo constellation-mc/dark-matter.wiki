@@ -1,0 +1,50 @@
+This page covers Analytics and Mixpanel Analytics modules of Dark Matter. In the future, there will also be Crashlytics.
+
+# Analytics
+
+The Analytics module itself is pretty bare-bones. It features the props enum, abstract message handler and the Analytics class itself, which generates a unique UUID and reads if the user wants their data to be collected.
+
+## Analytics
+
+Allows getting the unique user ID and their tracking preference. If the user opted-out of tracking, their UUID will be replaced by 0.
+
+The user config is stored in `dark-matter/analytics.properties`.
+
+## MessageHandler
+
+Classes extending MessageHandler must implement the protected `sendInternal` method. When implementing `sendInternal` it is really recommended to check the Analytics.isEnabled() state. It's not required, since public methods already check that themselves.
+
+If your analytics backend accepts special props, for example Mixpanel's `$os` or `mp_country_code`, you should override `getPropName` to return appropriate names.
+
+The class also provides an executor service to avoid projects having to create their own.
+
+## Prop
+
+Prop is a simple enum with value suppliers. It's meant to be used to quickly attach common props.
+
+As of 0.6.1 the following props are available:
+
+* OS. Returns `System.getProperty("os.name")`
+* Country code. Returns `Locale.getDefault().getCountry()`
+* Timezone. Returns `ZoneId.systemDefault().toString()`
+* Java version. Returns `System.getProperty("java.version")`
+* Environment. Returns `FabricLoader.getInstance().getEnvironmentType().toString().toLowerCase()`
+* Minecraft version. Returns `FabricLoader.getInstance().getModContainer("minecraft").orElseThrow().getMetadata().getVersion().getFriendlyString()`
+
+# Mixpanel Analytics
+
+This module and class allows sending data to Mixpanel.
+
+To create a message handler, you need to call `MixpanelAnalytics.init()` with your project token and a boolean to choose if your project is based in EU.
+
+This class also provides a simple utility method called `attachProp`, for quickly attaching the aforementioned props to your requests, and a static version of `getPropName` from the MessageHandler.
+
+Here's an example based on Andromeda of how you can send version stats:
+
+```java
+        HANDLER.send(messageBuilder -> {
+           JSONObject object = new JSONObject();
+           object.put("mod_version", FabricLoader.getInstance().getModContainer(Andromeda.MODID).orElseThrow().getMetadata().getVersion().getFriendlyString());
+           return messageBuilder.set(Analytics.getUUIDString(), MixpanelAnalytics.attachProps(object, Prop.MINECRAFT_VERSION));
+        });
+```
