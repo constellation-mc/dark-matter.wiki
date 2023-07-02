@@ -1,0 +1,26 @@
+This page covers the Mirage module of Dark Matter.
+
+> This module requires `minecraft`
+
+## FakeWorld
+
+FakeWorld is a class with two public fields: FAKE_WORLD and ALWAYS_BRIGHT_LTM.
+
+### FAKE_WORLD
+
+FAKE_WORLD is an empty instance of ClientWorld. Most arguments passed to the constructor are not null, they are just fake. It's only meant to be used for rendering.
+
+The class is bootstrapped right after the client finishes loading.
+
+An example from Glitter's VanillaParticle of FAKE_WORLD being used to create particles without a proper world.
+
+```java
+public static <T extends ParticleEffect> Particle createScreenParticle(T parameters, double x, double y, double velocityX, double velocityY, double velocityZ) {
+        ParticleFactory<T> particleFactory = (ParticleFactory<T>) MinecraftClient.getInstance().particleManager.factories.get(Registry.PARTICLE_TYPE.getRawId(parameters.getType()));
+        return particleFactory == null ? null : particleFactory.createParticle(parameters, FakeWorld.FAKE_WORLD, x/24, (MinecraftClient.getInstance().getWindow().getScaledHeight() - y) / 24, 0, velocityX, velocityY, velocityZ);
+    }
+```
+
+### ALWAYS_BRIGHT_LTM
+
+ALWAYS_BRIGHT_LTM is an instance of LightmapTextureManager with updates completely disabled.
