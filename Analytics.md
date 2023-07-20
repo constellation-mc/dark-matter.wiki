@@ -1,4 +1,4 @@
-This page covers Analytics and Mixpanel Analytics modules of Dark Matter. In the future, there will also be Crashlytics.
+This page covers Analytics and Mixpanel Analytics modules of Dark Matter.
 
 # Analytics
 
@@ -30,6 +30,35 @@ As of 0.6.1 the following props are available:
 * Java version. Returns `System.getProperty("java.version")`
 * Environment. Returns `FabricLoader.getInstance().getEnvironmentType().toString().toLowerCase()`
 * Minecraft version. Returns `FabricLoader.getInstance().getModContainer("minecraft").orElseThrow().getMetadata().getVersion().getFriendlyString()`
+
+# Crashlytics
+
+A simple event-like handler for crashes.
+
+## Crashlytics
+
+This class allows you to register your handler.
+
+```java
+        Crashlytics.addHandler("uniqueID", (report, cause, latestLog, envType) -> {
+            /* should the crash be handled */
+        }, (report, cause, latestLog, envType) -> {
+            /* Handle the crash report */
+        });
+```
+
+## Uploader
+
+An uploading util. Currently, allows uploading to https://mclo.gs/
+
+```java
+        Crashlytics.addHandler("uniqueID", (report, cause, latestLog, envType) -> {
+            /* should the crash be handled */
+        }, (report, cause, latestLog, envType) -> {
+            String url = Uploader.uploadToMclo_gs(latestLog);
+            /* send the url to your analytics backend/webhook/whatever */
+        });
+```
 
 # Mixpanel Analytics
 
