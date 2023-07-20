@@ -8,7 +8,7 @@ The Analytics module itself is pretty bare-bones. It features the props enum, ab
 
 Allows getting the unique user ID and their tracking preference. If the user opted-out of tracking, their UUID will be replaced by 0.
 
-The user config is stored in `dark-matter/analytics.properties`.
+The user config is stored in `dark-matter/analytics.json`. (pre-0.7.0 `dark-matter/analytics.properties`)
 
 ## MessageHandler
 
