@@ -4,17 +4,7 @@ This page covers the Danger module of Dark Matter.
 
 InstrumentationAccess is a class which... Allows access to instrumentation.
 
-Before doing anything with this class, you must add this snippet to your `fabric.mod.json`
-
-```java
-  "custom": {
-    "dark-matter-danger:instrumentation": true
-  }
-```
-
-Otherwise, `canInstrument()` will return false and you won't be able to instrument.
-
-Note that enabling instrumentation will create `.dark-matter/agent/dark_matter_instrumentation_agent.jar` inside player's instance directory.
+Note that using instrumentation will create `.dark-matter/agent/dark_matter_instrumentation_agent.jar` inside player's instance directory.
 
 If you need direct access to instrumentation, use `InstrumentationAccess.getInstrumentation()`. Be sure to check `canInstrument()` beforehand!
 
