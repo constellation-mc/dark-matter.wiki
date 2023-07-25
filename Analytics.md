@@ -72,8 +72,8 @@ Here's an example based on Andromeda of how you can send version stats:
 
 ```java
         HANDLER.send(messageBuilder -> {
-           JSONObject object = new JSONObject();
-           object.put("mod_version", FabricLoader.getInstance().getModContainer(Andromeda.MODID).orElseThrow().getMetadata().getVersion().getFriendlyString());
-           return messageBuilder.set(Analytics.getUUIDString(), MixpanelAnalytics.attachProps(object, Prop.MINECRAFT_VERSION));
+           JsonObject object = new JsonObject();//We use GSON for properties.
+           object.addProperty("mod_version", FabricLoader.getInstance().getModContainer(Andromeda.MODID).orElseThrow().getMetadata().getVersion().getFriendlyString());
+           messageBuilder.set(Analytics.getUUIDString(), MixpanelAnalytics.attachProps(object, Prop.MINECRAFT_VERSION));
         });
 ```
