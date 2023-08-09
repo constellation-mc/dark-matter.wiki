@@ -29,6 +29,8 @@ dependencies {
 }
 ```
 
+!!! Base repackages MixinExtras !!!
+
 You can find all the tags and modules here: https://jitpack.io/#me.melontini/dark-matter
 
 If you're having timeout issues, be sure to add this to your gradle.properties. This is due to JitPack building artifacts on demand.
