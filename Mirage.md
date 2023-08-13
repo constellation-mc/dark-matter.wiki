@@ -2,9 +2,9 @@ This page covers the Mirage module of Dark Matter.
 
 > This module requires `minecraft`
 
-## FakeWorld
+## Mirage
 
-FakeWorld is a class with two public fields: FAKE_WORLD and ALWAYS_BRIGHT_LTM.
+Mirage is a class with two public fields: FAKE_WORLD and ALWAYS_BRIGHT_LTM.
 
 ### FAKE_WORLD
 
