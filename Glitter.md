@@ -22,7 +22,7 @@ You are required to bundle [Mirage](https://github.com/melontini/dark-matter/wik
 
 Inspired by the removed `gesundheit` module of [Lib39](https://git.sleeping.town/unascribed-mods/Lib39) 
 
-The class shouldn't be interacted directly, as methods in ScreenParticleHelper which accept ParticleEffect allow you to create instances.
+The class shouldn't be interacted with directly, as methods in ScreenParticleHelper which accept ParticleEffect allow you to create instances.
 
 Example usage of VanillaParticle from [Andromeda](https://modrinth.com/mod/andromeda):
 
