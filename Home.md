@@ -1,5 +1,11 @@
 Welcome to the Dark Matter wiki!
 
+<h2>
+Pardon our mess! <br/>
+The wiki is under construction. <br/>
+More info and visual examples coming soon!
+<h2/>
+
 ## Depending on Dark Matter
 
 First, add JitPack to your repositories.
