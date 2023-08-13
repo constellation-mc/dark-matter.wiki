@@ -2,6 +2,8 @@ This page covers the Recipe Book module of Dark Matter.
 
 > This module requires `enums` and `minecraft`
 
+Recipe Book allows you to create new recipe book categories and groups, modify existing ones, add new recipe predicates, and also patches the recipe book to allow multiple pages of groups.
+
 ## RecipeBookHelper
 
 The RecipeBookHelper class provides utility methods for managing recipe book categories and groups.
