@@ -71,9 +71,9 @@ This class also provides a simple utility method called `attachProp`, for quickl
 Here's an example based on Andromeda of how you can send version stats:
 
 ```java
-        HANDLER.send(messageBuilder -> {
+        HANDLER.send(mixpanel -> {
            JsonObject object = new JsonObject();//We use GSON for properties.
            object.addProperty("mod_version", FabricLoader.getInstance().getModContainer(Andromeda.MODID).orElseThrow().getMetadata().getVersion().getFriendlyString());
-           messageBuilder.set(Analytics.getUUIDString(), MixpanelAnalytics.attachProps(object, Prop.MINECRAFT_VERSION));
+           mixpanel.set(Analytics.getUUIDString(), MixpanelAnalytics.attachProps(object, Prop.MINECRAFT_VERSION));
         });
 ```
