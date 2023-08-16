@@ -8,13 +8,13 @@ Recipe Book allows you to create new recipe book categories and groups, modify e
 
 The RecipeBookHelper class provides utility methods for managing recipe book categories and groups.
 
-Here's a simple example used by [Recipe Book Delight](https://modrinth.com/mod/recipe-book-delight):
+Example usage:
 
 In the main mod initializer.
 
 ```java
-public class RecipeBookDelight implements ModInitializer {
-    public static final RecipeBookCategory COOKING_POT = RecipeBookHelper.createCategory("FDRB_COOKING_POT");
+public class CoolMod implements ModInitializer {
+    public static final RecipeBookCategory COOKING_POT = RecipeBookHelper.createCategory(new Identifier("modid", "cooking_pot"));
     @Override
     public void onInitialize() {
     }
@@ -24,14 +24,14 @@ public class RecipeBookDelight implements ModInitializer {
 In the client mod initializer.
 
 ```java
-public class RecipeBookDelightClient implements ClientModInitializer {
-    public static final RecipeBookGroup COOKING_POT_SEARCH = EnumWrapper.RecipeBookGroup.extend("FDRB_COOKING_POT_SEARCH", Items.COMPASS.getDefaultStack());
-    public static final RecipeBookGroup COOKING_POT_MAIN = EnumWrapper.RecipeBookGroup.extend("FDRB_COOKING_POT_MAIN", ItemsRegistry.FRIED_RICE.get().getDefaultStack());
+public class CoolModClient implements ClientModInitializer {
+    public static final RecipeBookGroup COOKING_POT_SEARCH = RecipeBookHelper.createGroup(new Identifier("modid", "cooking_pot/search"), Items.COMPASS.getDefaultStack());
+    public static final RecipeBookGroup COOKING_POT_MAIN = RecipeBookHelper.createGroup(new Identifier("modid", "cooking_pot/main"), Items.BEETROOT_SOUP.getDefaultStack());
 
     @Override
     public void onInitializeClient() {
-        RecipeBookHelper.addRecipePredicate(RecipeTypesRegistry.COOKING_RECIPE_SERIALIZER.type(), recipe -> COOKING_POT_MAIN);
-        RecipeBookHelper.addToGetGroups(RecipeBookDelight.COOKING_POT, Lists.newArrayList(COOKING_POT_SEARCH, COOKING_POT_MAIN));
+        RecipeBookHelper.addRecipePredicate(RecipeTypes.COOKING_RECIPE_SERIALIZER, recipe -> COOKING_POT_MAIN);
+        RecipeBookHelper.addToGetGroups(CoolMod.COOKING_POT, Lists.newArrayList(COOKING_POT_SEARCH, COOKING_POT_MAIN));
         RecipeBookHelper.addToSearchMap(COOKING_POT_SEARCH, Lists.newArrayList(COOKING_POT_MAIN));
     }
 }
