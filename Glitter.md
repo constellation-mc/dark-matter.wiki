@@ -11,9 +11,9 @@ ScreenParticleHelper is the main way to interact with this API.
 Example usage from [Andromeda](https://modrinth.com/mod/andromeda):
 
 ```java
-       Slot slot1 = this.handler.slots.get(index);
-       ScreenParticleHelper.addScreenParticle(new CustomItemStackParticle(this.x + slot1.x + 8, this.y + slot1.y + 8,
-               MathStuff.nextDouble(Utilities.RANDOM, -0.5, 0.5), 0.6, slot1.getStack()));
+Slot slot1 = this.handler.slots.get(index);
+ScreenParticleHelper.addScreenParticle(new CustomItemStackParticle(this.x + slot1.x + 8, this.y + slot1.y + 8,
+       MathStuff.nextDouble(Utilities.RANDOM, -0.5, 0.5), 0.6, slot1.getStack()));
 ```
 
 ## VanillaParticle
@@ -27,8 +27,8 @@ The class shouldn't be interacted with directly, as methods in ScreenParticleHel
 Example usage of VanillaParticle from [Andromeda](https://modrinth.com/mod/andromeda):
 
 ```java
-       Slot slot = this.handler.slots.get(0);
-       ScreenParticleHelper.addScreenParticles(ParticleTypes.END_ROD, this.x + slot.x + 8, this.y + slot.y + 8, 0.5, 0.5, 0.07, 10);
+Slot slot = this.handler.slots.get(0);
+ScreenParticleHelper.addScreenParticles(ParticleTypes.END_ROD, this.x + slot.x + 8, this.y + slot.y + 8, 0.5, 0.5, 0.07, 10);
 ```
 
 
