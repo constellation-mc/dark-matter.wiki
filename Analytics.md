@@ -6,9 +6,19 @@ The Analytics module itself is pretty bare-bones. It features the props enum, ab
 
 ## Analytics
 
-Allows getting the unique user ID and their tracking preference. If the user opted-out of tracking, their UUID will be replaced by 0.
+Allows getting the unique instance ID and their tracking preference. If the user opted-out of tracking, their UUID will be replaced by 0.
 
 The user config is stored in `dark-matter/analytics.json`. (pre-0.7.0 `dark-matter/analytics.properties`)
+
+***
+### `getUUID()` and `getUUIDString()`
+
+Returns the unique ID of the current instance. The ID is generated using `UUID.randomUUID()` and is not taken from any accounts or other data. If the system is disabled, a UUID of 0 is returned.
+
+***
+### `isEnabled()` and `handleCrashes()`
+
+Returns the current state of the system based on user config.
 
 ## MessageHandler
 
@@ -22,9 +32,11 @@ The class also provides an executor service to avoid projects having to create t
 
 Prop is a simple enum with value suppliers. It's meant to be used to quickly attach common props.
 
-As of 0.6.1 the following props are available:
+As of 0.8.0 the following props are available:
 
 * OS. Returns `System.getProperty("os.name")`
+* OS arch. Returns `System.getProperty("os.arch")`
+* OS version. Returns `System.getProperty("os.version")`
 * Country code. Returns `Locale.getDefault().getCountry()`
 * Timezone. Returns `ZoneId.systemDefault().toString()`
 * Java version. Returns `System.getProperty("java.version")`
