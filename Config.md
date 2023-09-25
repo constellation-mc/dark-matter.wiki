@@ -70,7 +70,7 @@ Provide a custom Gson instance.
 ***
 ### `processors(Consumer<OptionProcessorRegistry<T>>)`
 
-Allows registering new OptionProcessors. An OptionProcessor is a function which is can forcefully set a config option at every save of the config. A processor ID must be provided in the `modid:processor` format.
+Allows registering new OptionProcessors. An OptionProcessor is a function which can forcefully set a config option at every config save. A processor ID must be provided in the `modid:processor` format.
 
 Example from Andromeda:
 
