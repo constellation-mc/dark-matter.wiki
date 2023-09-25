@@ -7,7 +7,7 @@ The Config module **does not** provide any screen generation. You can use Cloth 
 The config builder is used to define ConfigManager options. You can create a new instance using `ConfigBuilder#create(Class, ModContainer, String)`.
 
 ***
-### `constructor(Supplier<T>)`
+### `constructor()`
 
 Allows to build the config directly, instead of using reflection. Will fall back to reflection if not provided.
 
@@ -18,7 +18,7 @@ Allows to build the config directly, instead of using reflection. Will fall back
 ```
 
 ***
-### `fixups(Consumer<FixupsBuilder>)`
+### `fixups()`
 
 Allows you to add new fix-ups. A fix-up is a function that gets a holder with the config JsonObject, the requested JsonElement, and the key, and returns a boolean reflecting whether the function changed the config. Should be used to migrate values after some kind of update.
 
@@ -39,7 +39,7 @@ Example from Andromeda that automatically enables `enableBedExplosionPower` if `
 **It's also possible to use the `{modid}:config/{config}/fixups` entrypoint!**
 
 ***
-### `redirects(Consumer<RedirectsBuilder>)`
+### `redirects()`
 
 Allows you to add new redirects. Redirects are used for reflective access. For example:
 
@@ -58,17 +58,17 @@ If you redirect `enableOption` to `option.enable`, all the request will be redir
 **It's also possible to use the `{modid}:config/{config}/redirects` entrypoint!**
 
 ***
-### `getter(Getter<T>)` and `setter(Setter<T>)`
+### `getter()` and `setter()`
 
 Used for reflective access. Usually, there's no need to set these.
 
 ***
-### `gson(Gson)`
+### `gson()`
 
 Provide a custom Gson instance.
 
 ***
-### `processors(Consumer<OptionProcessorRegistry<T>>)`
+### `processors()`
 
 Allows registering new OptionProcessors. An OptionProcessor is a function which can forcefully set a config option at every config save. A processor ID must be provided in the `modid:processor` format.
 
@@ -106,7 +106,7 @@ Processors can also be provided using `fabric.mod.json`'s custom block! Only pri
 ```
 
 ***
-### `scanner(ConfigClassScanner)`
+### `scanner()`
 
 Provide an **additional** class scanner.
 
