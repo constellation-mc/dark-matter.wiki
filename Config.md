@@ -18,25 +18,9 @@ Allows to build the config directly, instead of using reflection. Will fall back
 ```
 
 ***
-### `fixups()`
+### `serializer()`
 
-Allows you to add new fix-ups. A fix-up is a function that gets a holder with the config JsonObject, the requested JsonElement, and the key, and returns a boolean reflecting whether the function changed the config. Should be used to migrate values after some kind of update.
-
-Example from Andromeda that automatically enables `enableBedExplosionPower` if `bedExplosionPower` is different from the default:
-
-```java
-        builder.add("bedExplosionPower", (holder) -> {
-            if (!holder.config().has("enableBedExplosionPower") && holder.value() instanceof JsonPrimitive p) {
-                if (p.getAsFloat() != 5.0F) {
-                    holder.config().addProperty("enableBedExplosionPower", true);
-                    return true;
-                }
-            }
-            return false;
-        });
-```
-
-**It's also possible to use the `{modid}:config/{config}/fixups` entrypoint!**
+See [ConfigSerializer](https://github.com/melontini/dark-matter/wiki/Config#configserializer)
 
 ***
 ### `redirects()`
@@ -61,11 +45,6 @@ If you redirect `enableOption` to `option.enable`, all the request will be redir
 ### `getter()` and `setter()`
 
 Used for reflective access. Usually, there's no need to set these.
-
-***
-### `gson()`
-
-Provide a custom Gson instance.
 
 ***
 ### `processors()`
@@ -114,4 +93,38 @@ Provide an **additional** class scanner.
         builder.scanner((cls, currentField, parentString, recursive, fieldRefView) -> {
             // Do whatever
         })
+```
+
+## ConfigSerializer
+
+ConfigSerializer is an interface used to save and load the config. By default, `GsonSerializer` is provided.
+
+### GsonSerializer
+
+Loads your config using Google's GSON. An instance can be obtained from `GsonSerializers` where you can pass a custom GSON instance and custom Fixups.
+
+Used by default. Can also be added using:
+
+```java
+        .serializer(manager -> GsonSerializers.create(manager, FixupsBuilder.create()
+              .add("smth", holder -> false)
+              .build()))
+```
+
+### Fixups
+
+A fix-up is a function that gets a holder with the config JsonObject, the requested JsonElement, and the key, and returns a boolean reflecting whether the function changed the config. Should be used to migrate values after some kind of update.
+
+Example from Andromeda that automatically enables `enableBedExplosionPower` if `bedExplosionPower` is different from the default:
+
+```java
+        builder.add("bedExplosionPower", (holder) -> {
+            if (!holder.config().has("enableBedExplosionPower") && holder.value() instanceof JsonPrimitive p) {
+                if (p.getAsFloat() != 5.0F) {
+                    holder.config().addProperty("enableBedExplosionPower", true);
+                    return true;
+                }
+            }
+            return false;
+        });
 ```
