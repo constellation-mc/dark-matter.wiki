@@ -54,7 +54,7 @@ Allows registering new OptionProcessors. An OptionProcessor is a function which 
 Example from Andromeda:
 
 ```java
-        registry.register("andromeda:iceberg", config -> {
+        registry.register("andromeda:iceberg", manager -> {
             if (testModVersion("minecraft", ">=1.20") &&
                     testModVersion("iceberg", "<1.1.13")) {
                 return Map.of(
