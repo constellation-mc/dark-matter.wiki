@@ -39,8 +39,6 @@ If you redirect `enableOption` to `option.enable`, all the request will be redir
     configManager.get("enableOption") //returns false
 ```
 
-**It's also possible to use the `{modid}:config/{config}/redirects` entrypoint!**
-
 ***
 ### `getter()` and `setter()`
 
