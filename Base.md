@@ -38,6 +38,15 @@ Other examples:
 Meant to be used alongside `@Unique` static methods and fields. Changes access of a member from private/protected to public.
 
 ***
+### `@AsmTransformer`
+
+In some cases Mixin might not be enough for your transformation needs. In those cases your alternative is ASM. 
+
+If your modifications only require ASM transformations, Fabric-ASM is a perfect fit, but what if your transformation is complementary to your Mixin? Maybe you have to un-abstract a method, break a loop, change a field type, etc. In that case this annotation provides just that.
+
+Just annotate a `@Mixin` class and provide an array of classes implementing the `IAsmTransformer` interface.
+
+***
 ### `@ConstructDummy`
 
 **This annotation is experimental. Use at your own risk!**
@@ -59,7 +68,7 @@ public class ThrownEntityMixin {
 }
 ```
 
-It's fine in most cases, just a little ugly, and if you need to add new, snowball-only logic/fields, they will be available for instances of this class. If you're really picky, you might not want to.
+It's fine in most cases, just a little ugly, and if you need to add new, snowball-only logic/fields, they will be available for all inheritors of this class.
 
 `@ConstructDummy` has 3 required and 1 optional parameters.
 
