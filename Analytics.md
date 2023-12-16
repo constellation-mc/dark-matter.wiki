@@ -52,7 +52,7 @@ A simple event-like handler for crashes.
 This class allows you to register your handler.
 
 ```java
-        Crashlytics.addHandler("uniqueID", (report, cause, latestLog, envType) -> {
+        Crashlytics.addHandler("[Unique handler ID]", (report, cause, latestLog, envType) -> {
             /* should the crash be handled */
         }, (report, cause, latestLog, envType) -> {
             /* Handle the crash report */
@@ -64,7 +64,7 @@ This class allows you to register your handler.
 An uploading util. Currently, allows uploading to https://mclo.gs/
 
 ```java
-        Crashlytics.addHandler("uniqueID", (report, cause, latestLog, envType) -> {
+        Crashlytics.addHandler("[Unique handler ID]", (report, cause, latestLog, envType) -> {
             /* should the crash be handled */
         }, (report, cause, latestLog, envType) -> {
             String url = Uploader.uploadToMclo_gs(latestLog);
