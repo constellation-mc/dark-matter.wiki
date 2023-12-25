@@ -50,9 +50,7 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 ## Modules
 
 1. `base`: the base of Dark Matter. Required by all modules.
-2. `analytics`: The base of analytics.
-3. `analytics-crashes`: Event-like crashlytics. Requires `analytics`.
-3. `analytics-mixpanel`: Basic analytics. Powered by Mixpanel. Requires `analytics`.
+2. `analytics`: Analytics and crashlytics.
 4. `content`: Content creation and registration. Requires `minecraft`.
 5. `danger`: Features no one should use.
 6. `enums`: Enum extension and other enum-related utils. Requires `minecraft`.
