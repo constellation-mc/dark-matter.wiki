@@ -47,6 +47,6 @@ This is an experimental method, which attempts to extend enums using reflection,
 Those methods are not useful, unless you're trying to transform enums yourself.
 
 > [!WARNING]
-> It is **a lot** safer to extend enums using [ASM](https://github.com/Chocohead/Fabric-ASM) or [Mixins](https://gist.github.com/LlamaLad7/0b553d5ae04e4eb44d3a1e8558be9151).
-> Those methods do not require acessing private `java.lang` fields.
+> It is **much** safer to extend enums using [ASM](https://github.com/Chocohead/Fabric-ASM) or [Mixins](https://gist.github.com/LlamaLad7/0b553d5ae04e4eb44d3a1e8558be9151).
+> These methods do not require access to private `java.lang` fields.
 
