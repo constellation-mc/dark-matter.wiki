@@ -50,14 +50,14 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 ## Modules
 
 1. `base`: the base of Dark Matter. Required by all modules.
-2. `analytics`: Analytics and crashlytics.
-4. `content`: Content creation and registration. Requires `minecraft`.
-5. `danger`: Features no one should use.
-6. `enums`: Enum extension and other enum-related utils. Requires `minecraft`.
-7. `glitter`: Draw special particles on-screen. Supports vanilla particles since 0.3.1. Requires `minecraft` and `mirage`.
-8. `minecraft`: Random Minecraft Version dependent features. Also includes AWs.
-9. `mirage`: Creates a fake ClientWorld instance. Requires `minecraft`.
-10. `recipe-book`: Add new categories, sorting predicates etc. Requires `minecraft` and `enums`.
+2. `content`: Content creation and registration. Requires `minecraft`.
+3. `crash-handler`: Crashlytics.
+4. `danger`: Features no one should use.
+5. `enums`: Enum extension and other enum-related utils. Requires `minecraft`.
+6. `glitter`: Draw special particles on-screen. Supports vanilla particles since 0.3.1. Requires `minecraft` and `mirage`.
+7. `minecraft`: Random Minecraft Version dependent features. Also includes AWs.
+8. `mirage`: Creates a fake ClientWorld instance. Requires `minecraft`.
+9. `recipe-book`: Add new categories, sorting predicates etc. Requires `minecraft` and `enums`.
 
 ## Version support:
 
