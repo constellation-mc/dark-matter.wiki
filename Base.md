@@ -1,5 +1,32 @@
 This page covers the Base module of Dark Matter.
 
+## ConfigManager
+
+This class provides a common interface for saving and loading configs. Unlike other config managers, this one **does not store an instance of your config**. 
+
+The Path must be provided separately for each `load`/`save` call. In most cases, this will be `FabricLoader.getInstance().getConfigDir()`.
+
+The implementation also provides simple `onSave` and `onLoad` events, as well as a way to handle config exceptions.
+
+```java
+    private static final ConfigManager<Config> MANAGER = ConfigManager.of(Config.class, "my_mod/client", Config::new)
+            .exceptionHandler((e, stage, path) -> LOGGER.error("Failed to %s my_mod/client config!".formatted(stage.toString().toLowerCase()), e));
+    public static final Config CONFIG;
+    public static final Config DEFAULT;
+
+    static {
+        CONFIG = MANAGER.load(FabricLoader.getInstance().getConfigDir());
+        DEFAULT = MANAGER.createDefault();
+        MANAGER.save(FabricLoader.getInstance().getConfigDir(), CONFIG);
+    }
+
+    public static void save() {
+        MANAGER.save(FabricLoader.getInstance().getConfigDir(), CONFIG);
+    }
+```
+
+There's no real point in using this for single-instance configs, when better solutions, like [Cloth](https://modrinth.com/mod/cloth-config) and [Carbon](https://modrinth.com/mod/carbon-config), are available. This is meant for situations, where you have to store multiple config instances, like Andromeda's [ScopedConfigs](https://github.com/melontini/andromeda/blob/1.19-fabric/src/main/java/me/melontini/andromeda/common/config/ScopedConfigs.java) system.
+
 ## ExtendablePlugin
 
 ExtendablePlugin is an experimental IMixinConfigPlugin extension. Replaces the old ExtendedPlugin.
@@ -94,12 +121,13 @@ public class SnowballEntityMixin {
 }
 ```
 
-Why this is experimental:
-
-* No validation. The plugin just creates a method, it doesn't check the superclass to see if the method is: not static, varargs, synthetic, exists, etc.
-* Names must be provided separately. It would be great to parse them from the method selector, but I can't figure it out.
-* Warnings during build. Because the method does not exist, Mixin AP raises valid warnings.
-* Is this even useful?
+> [!NOTE]
+> **Why this is experimental:**
+> 
+> * No validation. The plugin just creates a method, it doesn't check the superclass to see if the method is: not static, varargs, synthetic, exists, etc.
+> * Names must be provided separately. It would be great to parse them from the method selector, but I can't figure it out.
+> * Warnings during build. Because the method does not exist, Mixin AP raises valid warnings.
+> * Is this even useful?
 
 ***
 ### `@MixinShouldApply`
