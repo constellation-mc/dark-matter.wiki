@@ -72,7 +72,7 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 |1.20|❌|Move to 1.20.1|
 |1.20.1|✅||
 |1.20.x|❌||
-|1.20.4|❌|Waiting for 1.20.5|
+|1.20.4|🔄||
 
 ✅ - Maintained
 🔄 - Supported
