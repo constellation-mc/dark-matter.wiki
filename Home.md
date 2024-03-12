@@ -64,7 +64,7 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 | Version | Status | Notes |
 |---------|--------|-------|
 |<=1.18.1|❌|Not planned|
-|1.18.2|🔄||
+|1.18.2|🔄|Until DM 4.0.0|
 |1.19-1.19.1|❌|Not Planned|
 |1.19.2|✅||
 |1.19.3|🐞||
