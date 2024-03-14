@@ -61,20 +61,4 @@ systemProp.org.gradle.internal.http.socketTimeout=180000
 
 ## Version support:
 
-| Version | Status | Notes |
-|---------|--------|-------|
-|<=1.18.1|❌|Not planned|
-|1.18.2|🔄|Until DM 4.0.0|
-|1.19-1.19.1|❌|Not Planned|
-|1.19.2|✅||
-|1.19.3|🐞||
-|1.19.4|🐞||
-|1.20|❌|Move to 1.20.1|
-|1.20.1|✅||
-|1.20.x|❌||
-|1.20.4|🔄|Until MC 1.20.5|
-
-✅ - Maintained
-🔄 - Supported
-🐞 - Bug fixes only
-❌ - Unsupported
+Supported versions are the same as [Andromeda](https://modrinth.com/mod/andromeda), everything else will only get (reported) bug fixes.
