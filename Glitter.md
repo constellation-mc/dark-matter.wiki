@@ -4,6 +4,8 @@ This page covers the Glitter module of Dark Matter.
 
 Glitter allows you to draw particles on screen, including vanilla.
 
+Inspired by the removed `gesundheit` module of [Lib39](https://git.sleeping.town/unascribed-mods/Lib39) 
+
 ## ScreenParticleHelper
 
 ScreenParticleHelper is the main way to interact with this API.
@@ -19,8 +21,6 @@ ScreenParticleHelper.addScreenParticle(new CustomItemStackParticle(this.x + slot
 ## VanillaParticle
 
 You are required to bundle [Mirage](https://github.com/melontini/dark-matter/wiki/Mirage) if you want to use this class!
-
-Inspired by the removed `gesundheit` module of [Lib39](https://git.sleeping.town/unascribed-mods/Lib39) 
 
 The class shouldn't be interacted with directly, as methods in ScreenParticleHelper which accept ParticleEffect allow you to create instances.
 
