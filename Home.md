@@ -2,8 +2,7 @@ Welcome to the Dark Matter wiki!
 
 <h2>
 Pardon our mess! <br/>
-The wiki is under construction. <br/>
-More info and visual examples coming soon!
+The wiki is currently out-of-date and targets 3.0.0 instead of 4.0.0
 <h2/>
 
 ## Depending on Dark Matter
